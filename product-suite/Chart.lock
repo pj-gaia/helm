@@ -1,0 +1,15 @@
+dependencies:
+- name: registry
+  repository: file://./charts/registry
+  version: 0.1.0
+- name: controller
+  repository: file://./charts/controller
+  version: 0.1.0
+- name: keycloakx
+  repository: https://codecentric.github.io/helm-charts
+  version: 7.2.0
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 18.7.6
+digest: sha256:4976905f3948583c08f7debc6245804bc097026750be072c6a92761c305cf08d
+generated: "2026-06-20T17:47:45.953345+02:00"
