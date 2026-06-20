@@ -1,0 +1,43 @@
+# Default values for registry.
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/pj-gaia/registry
+  pullPolicy: IfNotPresent
+  tag: "v1.1.0"
+
+service:
+  type: ClusterIP
+  port: 1337
+
+config:
+  database:
+    # The host is templated in _helpers.tpl to point to the postgresql subchart.
+    host: ""
+    port: 5432
+    name: "registry"
+    schema: "public"
+    # The secretName should match the release name of the postgresql subchart.
+    secretName: ""
+
+# Secrets are not stored here.
+# They should be created manually in the cluster before deployment.
+secret:
+  name: "registry-secret"
+  # Keys within the secret
+  appKeys: "app-keys"
+  adminJwtSecret: "admin-jwt-secret"
+  jwtSecret: "jwt-secret"
+
+serviceAccount:
+  create: true
+  name: ""
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi

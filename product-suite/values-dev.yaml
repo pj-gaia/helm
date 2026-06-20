@@ -1,0 +1,16 @@
+# values-dev.yaml
+# Overrides for local development to expose services via LoadBalancer
+
+registry:
+  service:
+    type: LoadBalancer
+
+controller:
+  service:
+    type: LoadBalancer
+
+keycloak:
+  service:
+    type: LoadBalancer
+    ports:
+      http: 80
